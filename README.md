@@ -8,7 +8,7 @@ again.
 `sheetstream` works out which chunks the sheet needs, fetches each one once, shares it between the blocks that use it and drops it
 after the last one. **The 21 layers that reach the network are byte for byte the same.** So are the ink maps.
 
-Measured on whole public meshes over a home connection (about 8 MB/s), same machine, one run each:
+Measured on whole public meshes over a home connection (about 8 MB/s), same machine, first run of each:
 
 | Mesh | cm² | Download, reader-v5 | Download, sheetstream | Time to sample, reader-v5 | Time to sample, sheetstream | Peak memory | Layers equal (SHA-256) |
 |---|---|---|---|---|---|---|---|
@@ -16,6 +16,9 @@ Measured on whole public meshes over a home connection (about 8 MB/s), same mach
 | PHerc0191_t275_s001 | 2.27 | 3.29 GB | **0.67 GB** | 395 s | **77 s** | 1.47 → 0.92 GB | yes |
 | PHerc1545_t269_s000 | 1.08 | 1.01 GB | **0.31 GB** | 125 s | **37 s** | 0.96 → 0.70 GB | yes |
 | Sum | 4.4 | 6.03 GB | **1.34 GB** | 748 s | **156 s** (4.8x faster) | | |
+
+Two of the meshes were run twice more. The speed-up moved with the network, from 2.9x to 8.1x per run; the gigabytes and the hashes
+did not change ([logs](results/)). In every pair `sheetstream` ran first, so it had no warm cache to help it.
 
 Counted without downloading, on 25 public meshes of six scrolls: **168 GB down to 34 GB**, 3.9 to 6.2 times less per mesh.
 The First Letters segments: PHerc0306B from 28.2 GB to 6.4 GB, PHerc0343 from 9.3 GB to 1.9 GB, PHerc0211 from 6.5 GB to 1.4 GB.
