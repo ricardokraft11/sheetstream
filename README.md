@@ -10,12 +10,14 @@ after the last one. **The 21 layers that reach the network are byte for byte the
 
 Measured on whole public meshes over a home connection (about 8 MB/s), same machine, first run of each:
 
-| Mesh | cm² | Download, reader-v5 | Download, sheetstream | Time to sample, reader-v5 | Time to sample, sheetstream | Peak memory | Layers equal (SHA-256) |
-|---|---|---|---|---|---|---|---|
-| PHerc0483B_t275_s005 | 1.04 | 1.73 GB | **0.36 GB** | 229 s | **41 s** | 1.13 → 0.79 GB | yes |
-| PHerc0191_t275_s001 | 2.27 | 3.29 GB | **0.67 GB** | 395 s | **77 s** | 1.47 → 0.92 GB | yes |
-| PHerc1545_t269_s000 | 1.08 | 1.01 GB | **0.31 GB** | 125 s | **37 s** | 0.96 → 0.70 GB | yes |
-| Sum | 4.4 | 6.03 GB | **1.34 GB** | 748 s | **156 s** (4.8x faster) | | |
+| Mesh | cm² | Download | Time to sample | Peak memory |
+|---|---|---|---|---|
+| PHerc0483B_t275_s005 | 1.04 | 1.73 → **0.36 GB** | 229 → **41 s** | 1.13 → 0.79 GB |
+| PHerc0191_t275_s001 | 2.27 | 3.29 → **0.67 GB** | 395 → **77 s** | 1.47 → 0.92 GB |
+| PHerc1545_t269_s000 | 1.08 | 1.01 → **0.31 GB** | 125 → **37 s** | 0.96 → 0.70 GB |
+| Sum | 4.4 | 6.03 → **1.34 GB** | 748 → **156 s** (4.8x faster) | |
+
+Left of each arrow, reader-v5 as published; right, the same command with `sheetstream`. The SHA-256 of the layers is the same in all three.
 
 Two of the meshes were run twice more. The speed-up moved with the network, from 2.9x to 8.1x per run; the gigabytes and the hashes
 did not change ([logs](results/)). In every pair `sheetstream` ran first, so it had no warm cache to help it.
