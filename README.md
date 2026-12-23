@@ -32,7 +32,7 @@ The First Letters segments: PHerc0306B from 28.2 GB to 6.4 GB, PHerc0343 from 9.
 It comes in two parts:
 
 - **[A patch for reader-v5](patches/)** that replaces `sample_layers` in `cli.py`. Same command line, same output. The 30 tests of
-  reader-v5 pass with it.
+  reader-v5 pass with it. Offered upstream as [reader-v5 #1](https://github.com/DomRusso2/reader-v5/pull/1).
 - **`python -m sheetstream.sweep`**, which reads a list of meshes in one run: both layer orders from one download, the next meshes
   downloaded while the current one is read, and a run that can be stopped and started again.
 
