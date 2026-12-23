@@ -1,9 +1,9 @@
 {
- "0306B": {
-  "lado_direta": 0.155,
-  "lado_invertida": 0.925,
-  "GB": 0.767557632,
-  "frac05": {
+ "PHerc0306B": {
+  "layer_order_score_forward": 0.155,
+  "layer_order_score_reverse": 0.925,
+  "gigabytes": 0.767557632,
+  "share_above_0.5": {
    "forward": 0.0438,
    "reverse": 0.1911
   },
@@ -17,11 +17,11 @@
   "auc_rv4_reverse": 0.971,
   "corr_rv3_rv4": 0.892
  },
- "0343": {
-  "lado_direta": 0.124,
-  "lado_invertida": 0.806,
-  "GB": 0.614465536,
-  "frac05": {
+ "PHerc0343": {
+  "layer_order_score_forward": 0.124,
+  "layer_order_score_reverse": 0.806,
+  "gigabytes": 0.614465536,
+  "share_above_0.5": {
    "forward": 0.0501,
    "reverse": 0.1385
   },
@@ -35,11 +35,11 @@
   "auc_rv4_reverse": 0.966,
   "corr_rv3_rv4": 0.891
  },
- "0211": {
-  "lado_direta": 0.097,
-  "lado_invertida": 0.903,
-  "GB": 0.610271232,
-  "frac05": {
+ "PHerc0211": {
+  "layer_order_score_forward": 0.097,
+  "layer_order_score_reverse": 0.903,
+  "gigabytes": 0.610271232,
+  "share_above_0.5": {
    "forward": 0.0399,
    "reverse": 0.124
   },
