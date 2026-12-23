@@ -20,6 +20,10 @@ Measured on whole public meshes over a home connection (about 8 MB/s), same mach
 Two of the meshes were run twice more. The speed-up moved with the network, from 2.9x to 8.1x per run; the gigabytes and the hashes
 did not change ([logs](results/)). In every pair `sheetstream` ran first, so it had no warm cache to help it.
 
+**On a fast network the time gain is small.** On a Colab CPU machine, three rounds of the same three meshes took 55 s with the original
+and 42 s with `sheetstream` (1.3x), and the original was faster in 2 of the 9 pairs. Peak memory fell from 1.2-2.1 GB to 0.7-1.0 GB
+([log](results/bench_colab_cpu.jsonl)). Use it for the download and the memory, or on a home connection for the time.
+
 Counted without downloading, on 25 public meshes of six scrolls: **168 GB down to 34 GB**, 3.9 to 6.2 times less per mesh.
 The First Letters segments: PHerc0306B from 28.2 GB to 6.4 GB, PHerc0343 from 9.3 GB to 1.9 GB, PHerc0211 from 6.5 GB to 1.4 GB.
 
@@ -96,7 +100,7 @@ python bench.py reader-v5/src MESH_FOLDER VOLUME_KEY results/bench.jsonl      # 
 
 ## Limits
 
-- The gain is in the download. Reading time on the GPU does not change.
+- The gain is in the download. Reading time on the GPU does not change, and in a data centre the time saved is a few seconds per mesh.
 - Working out the chunks costs about one second of CPU per cm² of sheet. With the scan on a local disk, the original sampler is
   already fast and can be faster.
 - Scans in one huge chunk, or in chunks above 512 voxels, are read in 128 voxel pieces, which gives no gain if the file is compressed.
